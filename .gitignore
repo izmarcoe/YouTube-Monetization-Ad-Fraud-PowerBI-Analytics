@@ -1,0 +1,7 @@
+/data/
+/docs/snowflake/originals/
+.env*
+*.pbix
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json

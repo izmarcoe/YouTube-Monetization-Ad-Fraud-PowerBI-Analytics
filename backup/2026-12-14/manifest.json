@@ -1,0 +1,82 @@
+{
+  "SILVER.CLEAN_AD_CLICKS.csv": {
+    "rows": 1782,
+    "columns": [
+      "EVENT_ID",
+      "VIDEO_ID",
+      "SESSION_ID",
+      "VIEWER_ID",
+      "IP_ADDRESS",
+      "USER_AGENT",
+      "EVENT_TYPE",
+      "WATCH_TIME_SECONDS",
+      "VIDEO_DURATION_SECONDS",
+      "AD_COST_USD",
+      "EVENT_TIMESTAMP"
+    ],
+    "sha256": "1605342625f32496d65eb25070865a19bd43f7db195e0a178a81db63cf36c322"
+  },
+  "SILVER.FRAUD_QUARANTINE.csv": {
+    "rows": 218,
+    "columns": [
+      "EVENT_ID",
+      "VIDEO_ID",
+      "IP_ADDRESS",
+      "USER_AGENT",
+      "EVENT_TYPE",
+      "WATCH_TIME_SECONDS",
+      "VIDEO_DURATION_SECONDS",
+      "AD_COST_USD",
+      "EVENT_TIMESTAMP",
+      "FRAUD_REASON",
+      "QUARANTINED_AT"
+    ],
+    "sha256": "09f0a586603aab30c45b38f8ebcf33cec6f88dbef8ee854d55c5aed8a0ba5e1e"
+  },
+  "SILVER.CLEAN_YOUTUBE_METRICS.csv": {
+    "rows": 48,
+    "columns": [
+      "VIDEO_ID",
+      "TITLE",
+      "CHANNEL_ID",
+      "CHANNEL_TITLE",
+      "CATEGORY_ID",
+      "PUBLISHED_AT",
+      "VIEW_COUNT",
+      "LIKE_COUNT",
+      "COMMENT_COUNT",
+      "DURATION_ISO",
+      "UPDATED_AT"
+    ],
+    "sha256": "a7f0a85b7e19b2c3a69b50f8c5ac386223ff73992d5bbb228df50014143a77de"
+  },
+  "GOLD.AD_CAMPAIGN_PERFORMANCE.csv": {
+    "rows": 48,
+    "columns": [
+      "VIDEO_ID",
+      "VERIFIED_EVENTS",
+      "QUARANTINED_BOT_EVENTS",
+      "TOTAL_EVENTS",
+      "FRAUD_RATE_PCT",
+      "VERIFIED_AD_SPEND_USD",
+      "BLOCKED_FRAUD_SPEND_USD"
+    ],
+    "sha256": "9ff2785b7ef3eaa26ec8a79f18bb33b2fde2555f3edaf10d09def1990645b284"
+  },
+  "GOLD.DAILY_CREATOR_PAYOUTS.csv": {
+    "rows": 47,
+    "columns": [
+      "REPORT_DATE",
+      "CHANNEL_ID",
+      "CHANNEL_TITLE",
+      "CATEGORY_ID",
+      "TOTAL_VIDEOS",
+      "VERIFIED_VIEWS",
+      "TOTAL_LIKES",
+      "TOTAL_COMMENTS",
+      "ENGAGEMENT_RATE_PCT",
+      "ESTIMATED_PAYOUT_USD"
+    ],
+    "sha256": "35691f46d951251d6e71abd75bb426af786bec9bba2be7256ef0a0da66d46798"
+  }
+}
