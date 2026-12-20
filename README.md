@@ -16,8 +16,8 @@ The [backup folder](backup/2026-12-14/) contains five UTF-8 CSV files and manife
 
 For offline work, import each CSV via Power Query Text/CSV, apply the dictionary types and remove simulation identifiers before loading. Append verified and quarantined events with a status column. Preserve the original files for reconciliation. This is a snapshot of processed rows only, without database objects or history.
 
-## Power BI report
+## Power BI report and portfolio comparison
 
-The Power BI Project is under [powerbi/](powerbi/). It contains the Snowflake-connected semantic model and report definition used to build the four-page report.
+The Power BI Project is under [powerbi/](powerbi/). The exported [PDF report](reports/YouTube%20Monetization%20%26%20Ad%20Fraud%20Analytics.pdf) is the primary portfolio reference for the four-page implementation.
 
-An independent [AI concept mockup](ai_concept/index.html) is included for visual comparison only. It is a static design reference and does not connect to Snowflake or replace the Power BI report.
+An independent [AI concept mockup](ai_concept/index.html) is included for visual comparison and portfolio design reference. It is static, does not connect to Snowflake, and does not replace the Power BI report. See the [report comparison](reports/README.md) for the distinction.
