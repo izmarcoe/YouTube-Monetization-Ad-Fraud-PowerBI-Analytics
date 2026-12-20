@@ -20,4 +20,8 @@ For offline work, import each CSV via Power Query Text/CSV, apply the dictionary
 
 The Power BI Project is under [powerbi/](powerbi/). The exported [PDF report](reports/YouTube%20Monetization%20%26%20Ad%20Fraud%20Analytics.pdf) is the primary portfolio reference for the four-page implementation.
 
-An independent [AI concept mockup](ai_concept/index.html) is included for visual comparison and portfolio design reference. It is static, does not connect to Snowflake, and does not replace the Power BI report. See the [report comparison](reports/README.md) for the distinction.
+The separate [AI concept dashboard](ai_concept/index.html) is my portfolio-ready visual reference. Open `ai_concept/index.html` in a browser to view it. It is static, does not connect to Snowflake, and does not replace the Power BI report. See the [report comparison](reports/README.md) for the distinction.
+
+### Repository safety
+
+Credentials, `.env` files, private keys, Power BI cache files, temporary renders, and local Snowflake screenshots are excluded by `.gitignore`. Never commit passwords or connection secrets. The committed backup contains simulated identifiers from the source dataset and should be reviewed before public redistribution.
