@@ -1,0 +1,338 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "Server",
+        "kind": "m",
+        "expression": "\"gztnava-fs26788.snowflakecomputing.com\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      },
+      {
+        "name": "Warehouse",
+        "kind": "m",
+        "expression": "\"COMPUTE_WH\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ],
+    "tables": [
+      {
+        "name": "Videos",
+        "columns": [
+          {
+            "name": "VIDEO_ID",
+            "sourceColumn": "VIDEO_ID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TITLE",
+            "sourceColumn": "TITLE",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CHANNEL_ID",
+            "sourceColumn": "CHANNEL_ID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CHANNEL_TITLE",
+            "sourceColumn": "CHANNEL_TITLE",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CATEGORY_ID",
+            "sourceColumn": "CATEGORY_ID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PUBLISHED_AT",
+            "sourceColumn": "PUBLISHED_AT",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "VIEW_COUNT",
+            "sourceColumn": "VIEW_COUNT",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "LIKE_COUNT",
+            "sourceColumn": "LIKE_COUNT",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "COMMENT_COUNT",
+            "sourceColumn": "COMMENT_COUNT",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Videos",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Snowflake.Databases(Server, Warehouse, [Implementation=\"2.0\"]),",
+                "    DB = Source{[Name=\"YOUTUBE_LAKEHOUSE_DB\", Kind=\"Database\"]}[Data],",
+                "    ReadTable = (schemaName as text, tableName as text) as table =>",
+                "        DB{[Name=schemaName, Kind=\"Schema\"]}[Data]{[Name=tableName, Kind=\"Table\"]}[Data],",
+                "    Raw = ReadTable(\"SILVER\", \"CLEAN_YOUTUBE_METRICS\"),",
+                "    Selected = Table.SelectColumns(Raw, {\"VIDEO_ID\", \"TITLE\", \"CHANNEL_ID\", \"CHANNEL_TITLE\", \"CATEGORY_ID\", \"PUBLISHED_AT\", \"VIEW_COUNT\", \"LIKE_COUNT\", \"COMMENT_COUNT\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"VIDEO_ID\", type text}, {\"TITLE\", type text}, {\"CHANNEL_ID\", type text}, {\"CHANNEL_TITLE\", type text}, {\"CATEGORY_ID\", type text}, {\"PUBLISHED_AT\", type text}, {\"VIEW_COUNT\", Int64.Type}, {\"LIKE_COUNT\", Int64.Type}, {\"COMMENT_COUNT\", Int64.Type}})",
+                "in",
+                "    UTC"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Events",
+        "columns": [
+          {
+            "name": "EVENT_ID",
+            "sourceColumn": "EVENT_ID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "VIDEO_ID",
+            "sourceColumn": "VIDEO_ID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "EVENT_TYPE",
+            "sourceColumn": "EVENT_TYPE",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "EVENT_TIMESTAMP",
+            "sourceColumn": "EVENT_TIMESTAMP",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AD_COST_USD",
+            "sourceColumn": "AD_COST_USD",
+            "dataType": "decimal",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WATCH_TIME_SECONDS",
+            "sourceColumn": "WATCH_TIME_SECONDS",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "VIDEO_DURATION_SECONDS",
+            "sourceColumn": "VIDEO_DURATION_SECONDS",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "STATUS",
+            "sourceColumn": "STATUS",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "FRAUD_REASON",
+            "sourceColumn": "FRAUD_REASON",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Events",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Snowflake.Databases(Server, Warehouse, [Implementation=\"2.0\"]),",
+                "    DB = Source{[Name=\"YOUTUBE_LAKEHOUSE_DB\", Kind=\"Database\"]}[Data],",
+                "    ReadTable = (schemaName as text, tableName as text) as table =>",
+                "        DB{[Name=schemaName, Kind=\"Schema\"]}[Data]{[Name=tableName, Kind=\"Table\"]}[Data],",
+                "    Raw = Table.Combine({",
+                "        Table.AddColumn(ReadTable(\"SILVER\",\"CLEAN_AD_CLICKS\"), \"STATUS\", each \"Verified\", type text),",
+                "        Table.AddColumn(ReadTable(\"SILVER\",\"FRAUD_QUARANTINE\"), \"STATUS\", each \"Quarantined\", type text)",
+                "    }),",
+                "    Selected = Table.SelectColumns(Raw, {\"EVENT_ID\", \"VIDEO_ID\", \"EVENT_TYPE\", \"EVENT_TIMESTAMP\", \"AD_COST_USD\", \"WATCH_TIME_SECONDS\", \"VIDEO_DURATION_SECONDS\", \"STATUS\", \"FRAUD_REASON\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"EVENT_ID\", type text}, {\"VIDEO_ID\", type text}, {\"EVENT_TYPE\", type text}, {\"EVENT_TIMESTAMP\", type text}, {\"AD_COST_USD\", Currency.Type}, {\"WATCH_TIME_SECONDS\", type number}, {\"VIDEO_DURATION_SECONDS\", type number}, {\"STATUS\", type text}, {\"FRAUD_REASON\", type text}})",
+                "in",
+                "    UTC"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Payouts",
+        "columns": [
+          {
+            "name": "REPORT_DATE",
+            "sourceColumn": "REPORT_DATE",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "General Date"
+          },
+          {
+            "name": "CHANNEL_ID",
+            "sourceColumn": "CHANNEL_ID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CHANNEL_TITLE",
+            "sourceColumn": "CHANNEL_TITLE",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CATEGORY_ID",
+            "sourceColumn": "CATEGORY_ID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TOTAL_VIDEOS",
+            "sourceColumn": "TOTAL_VIDEOS",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "VERIFIED_VIEWS",
+            "sourceColumn": "VERIFIED_VIEWS",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TOTAL_LIKES",
+            "sourceColumn": "TOTAL_LIKES",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TOTAL_COMMENTS",
+            "sourceColumn": "TOTAL_COMMENTS",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ESTIMATED_PAYOUT_USD",
+            "sourceColumn": "ESTIMATED_PAYOUT_USD",
+            "dataType": "decimal",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Payouts",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Snowflake.Databases(Server, Warehouse, [Implementation=\"2.0\"]),",
+                "    DB = Source{[Name=\"YOUTUBE_LAKEHOUSE_DB\", Kind=\"Database\"]}[Data],",
+                "    ReadTable = (schemaName as text, tableName as text) as table =>",
+                "        DB{[Name=schemaName, Kind=\"Schema\"]}[Data]{[Name=tableName, Kind=\"Table\"]}[Data],",
+                "    Raw = ReadTable(\"GOLD\",\"DAILY_CREATOR_PAYOUTS\"),",
+                "    Selected = Table.SelectColumns(Raw, {\"REPORT_DATE\", \"CHANNEL_ID\", \"CHANNEL_TITLE\", \"CATEGORY_ID\", \"TOTAL_VIDEOS\", \"VERIFIED_VIEWS\", \"TOTAL_LIKES\", \"TOTAL_COMMENTS\", \"ESTIMATED_PAYOUT_USD\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"REPORT_DATE\", type date}, {\"CHANNEL_ID\", type text}, {\"CHANNEL_TITLE\", type text}, {\"CATEGORY_ID\", type text}, {\"TOTAL_VIDEOS\", Int64.Type}, {\"VERIFIED_VIEWS\", Int64.Type}, {\"TOTAL_LIKES\", Int64.Type}, {\"TOTAL_COMMENTS\", Int64.Type}, {\"ESTIMATED_PAYOUT_USD\", Currency.Type}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "CampaignCheck",
+        "columns": [
+          {
+            "name": "VIDEO_ID",
+            "sourceColumn": "VIDEO_ID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "VERIFIED_EVENTS",
+            "sourceColumn": "VERIFIED_EVENTS",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "QUARANTINED_BOT_EVENTS",
+            "sourceColumn": "QUARANTINED_BOT_EVENTS",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TOTAL_EVENTS",
+            "sourceColumn": "TOTAL_EVENTS",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "VERIFIED_AD_SPEND_USD",
+            "sourceColumn": "VERIFIED_AD_SPEND_USD",
+            "dataType": "decimal",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "BLOCKED_FRAUD_SPEND_USD",
+            "sourceColumn": "BLOCKED_FRAUD_SPEND_USD",
+            "dataType": "decimal",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "CampaignCheck",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Snowflake.Databases(Server, Warehouse, [Implementation=\"2.0\"]),",
+                "    DB = Source{[Name=\"YOUTUBE_LAKEHOUSE_DB\", Kind=\"Database\"]}[Data],",
+                "    ReadTable = (schemaName as text, tableName as text) as table =>",
+                "        DB{[Name=schemaName, Kind=\"Schema\"]}[Data]{[Name=tableName, Kind=\"Table\"]}[Data],",
+                "    Raw = ReadTable(\"GOLD\",\"AD_CAMPAIGN_PERFORMANCE\"),",
+                "    Selected = Table.SelectColumns(Raw, {\"VIDEO_ID\", \"VERIFIED_EVENTS\", \"QUARANTINED_BOT_EVENTS\", \"TOTAL_EVENTS\", \"VERIFIED_AD_SPEND_USD\", \"BLOCKED_FRAUD_SPEND_USD\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"VIDEO_ID\", type text}, {\"VERIFIED_EVENTS\", Int64.Type}, {\"QUARANTINED_BOT_EVENTS\", Int64.Type}, {\"TOTAL_EVENTS\", Int64.Type}, {\"VERIFIED_AD_SPEND_USD\", Currency.Type}, {\"BLOCKED_FRAUD_SPEND_USD\", Currency.Type}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "isHidden": true
+      }
+    ],
+    "relationships": [
+      {
+        "name": "EventsToVideos",
+        "fromTable": "Events",
+        "fromColumn": "VIDEO_ID",
+        "toTable": "Videos",
+        "toColumn": "VIDEO_ID"
+      }
+    ]
+  }
+}

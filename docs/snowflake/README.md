@@ -4,7 +4,9 @@ Run [the worksheet](../../sql/00_snowsight.sql) in your own Snowsight session wi
 
 ## Original captures (local only)
 
-These five PNGs contain account or session context. The originals folder is excluded from Git. Review before sharing.
+Use capture 08 as the primary evidence of the Power BI connection. Navigator displays all three Silver and both Gold tables selected in YOUTUBE_LAKEHOUSE_DB and returns a preview of CLEAN_AD_CLICKS. A completed import or refresh needs separate evidence.
+
+The originals folder is excluded from Git. Redact the Snowflake hostname and session identifiers before publication.
 
 | File under originals/ | What it shows |
 |---|---|
@@ -13,6 +15,9 @@ These five PNGs contain account or session context. The originals folder is excl
 | 03-inventory.png | Seven tables across Bronze, Silver and Gold |
 | 04-columns.png | Column discovery with 50 rows, partially visible |
 | 05-query-history.png | Successful connector execution. Browser access to the results was denied |
+| 06-power-bi-snowflake-connection.png | Server and warehouse setup |
+| 07-power-bi-navigator.png | Database discovery after sign-in |
+| 08-power-bi-table-preview.png | Primary connection evidence showing table selection and returned rows |
 
 ## December 7 snapshot verified December 14, 2026
 
