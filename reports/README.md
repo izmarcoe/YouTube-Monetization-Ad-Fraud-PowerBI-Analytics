@@ -6,4 +6,4 @@
 
 This four-page export is the portfolio evidence for the Power BI implementation. It includes the Executive Overview, Creator Monetization, Ad Fraud Analytics, and Video Performance pages.
 
-The PDF is the current portfolio reference. The Power BI report remains the editable source project under powerbi/. Future visual redesigns should be made in Power BI and exported here when ready.
+The PDF is a documentation export. The Power BI report remains the editable source project under powerbi/. Future visual redesigns should be made in Power BI and exported here when ready.

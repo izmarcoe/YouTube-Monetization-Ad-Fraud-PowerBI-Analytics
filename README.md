@@ -18,7 +18,7 @@ For offline work, import each CSV via Power Query Text/CSV, apply the dictionary
 
 ## Power BI report
 
-The Power BI Project is under [powerbi/](powerbi/). The exported [PDF report](reports/YouTube%20Monetization%20%26%20Ad%20Fraud%20Analytics.pdf) is the primary portfolio reference for the four-page implementation.
+The Power BI Project is under [powerbi/](powerbi/). The exported [PDF report](reports/YouTube%20Monetization%20%26%20Ad%20Fraud%20Analytics.pdf) is included for documentation of the four-page implementation.
 
 See [reports/README.md](reports/README.md) for the report structure and portfolio guidance.
 
