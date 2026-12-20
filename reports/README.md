@@ -8,7 +8,7 @@ This four-page export is the portfolio evidence for the Power BI implementation.
 
 ## AI concept dashboard
 
-[Open the AI concept mockup](../ai_concept/index.html)
+[Open the four-page AI concept dashboard](../ai_concept/four-page.html)
 
 This is a separate static design reference created for comparison. It uses the validated snapshot KPIs but does not connect to Snowflake and is not a replacement for the Power BI report.
 
