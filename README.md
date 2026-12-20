@@ -16,11 +16,11 @@ The [backup folder](backup/2026-12-14/) contains five UTF-8 CSV files and manife
 
 For offline work, import each CSV via Power Query Text/CSV, apply the dictionary types and remove simulation identifiers before loading. Append verified and quarantined events with a status column. Preserve the original files for reconciliation. This is a snapshot of processed rows only, without database objects or history.
 
-## Power BI report and portfolio comparison
+## Power BI report
 
 The Power BI Project is under [powerbi/](powerbi/). The exported [PDF report](reports/YouTube%20Monetization%20%26%20Ad%20Fraud%20Analytics.pdf) is the primary portfolio reference for the four-page implementation.
 
-The separate [AI concept dashboard](ai_concept/four-page.html) is my portfolio-ready four-page visual reference. Open it in a browser to compare the same four sections. It is static, does not connect to Snowflake, and does not replace the Power BI report. See the [report comparison](reports/README.md) for the distinction.
+See [reports/README.md](reports/README.md) for the report structure and portfolio guidance.
 
 ### Repository safety
 
