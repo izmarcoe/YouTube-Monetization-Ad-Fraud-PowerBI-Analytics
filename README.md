@@ -1,7 +1,40 @@
-# YouTube-Monetization-Ad-Fraud-PowerBI-Analytics
-Interactive Power BI dashboards analyzing YouTube creator monetization, engagement, ad fraud, and advertising spend using Snowflake-transformed data, DAX measures, and dimensional modeling.
+# YouTube Monetization & Ad-Fraud Power BI Analytics
 
-## Phase 1 complete · Power BI development pending
+![Power BI](https://img.shields.io/badge/Power_BI-Desktop-F2C811?style=flat&logo=powerbi&logoColor=black)
+![DAX](https://img.shields.io/badge/DAX-Measures-4B9CD3?style=flat)
+![Snowflake](https://img.shields.io/badge/Snowflake-Data_Warehouse-29B5E8?style=flat&logo=snowflake&logoColor=white)
+![Power Query](https://img.shields.io/badge/Power_Query-ETL-5B2D90?style=flat)
+![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)
+
+An end-to-end business intelligence project that turns Snowflake-transformed YouTube metrics and simulated advertising telemetry into an interactive Power BI report.
+
+This repository is the analytics companion to the [YouTube Monetization & Ad-Fraud ELT Pipeline](https://github.com/izmarcoe/YouTube-Monetization-Ad-Fraud-ELT-Pipeline).
+
+---
+
+## 1. What This Project Does (In Plain English)
+
+The ELT pipeline prepares the data. This project turns the processed data into business reporting for creator monetization, video engagement, advertising activity, and suspected ad fraud.
+
+1. Which creators have the highest modeled payouts?
+2. Which videos and categories attract the most views and engagement?
+3. How many advertising events were quarantined as suspicious?
+4. Which fraud rules and event types contribute most to the problem?
+
+## 2. How the Analytics Model Works
+
+~~~text
+[Snowflake Silver + Gold] -> [Power Query] -> [Dimensional Model]
+                                      -> [DAX Measures]
+                                      -> [Four-Page Power BI Report]
+~~~
+
+### Four report pages
+
+* **Executive Overview**
+* **Creator Monetization**
+* **Ad Fraud Analytics**
+* **Video Performance**
 
 This project uses a December 7, 2026 snapshot of YouTube metrics and simulated ad activity. Silver retains the latest video counts and Gold replaces its summaries on each run. The resulting payout estimate uses cumulative views. Daily growth and earnings cannot be inferred.
 
