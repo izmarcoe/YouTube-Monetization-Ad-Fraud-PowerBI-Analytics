@@ -1,9 +1,13 @@
-# Report reference
+# Dashboard export
 
-## Author-built Power BI report
+[Open the four-page dashboard PDF](YouTube%20Monetization%20%26%20Ad%20Fraud%20Analytics.pdf)
 
-[Download the Power BI PDF report](YouTube%20Monetization%20%26%20Ad%20Fraud%20Analytics.pdf)
+The export contains Executive Overview, Creator Monetization, Ad Fraud Analytics, and Video Performance pages. It uses the processed snapshot under `backup/2026-12-14/` and labels the snapshot date as December 7, 2026.
 
-This four-page export is the portfolio evidence for the Power BI implementation. It includes the Executive Overview, Creator Monetization, Ad Fraud Analytics, and Video Performance pages.
+Rebuild it from the project root with:
 
-The PDF is a documentation export. The Power BI report remains the editable source project under powerbi/. Future visual redesigns should be made in Power BI and exported here when ready.
+```powershell
+python reports/build_dashboard_export.py
+```
+
+The PDF is a static portfolio export. The checked-in Power BI report definition under `powerbi/YouTube Analytics.Report/report.json` has no visual containers, so this PDF is not an interactive Power BI source file.
